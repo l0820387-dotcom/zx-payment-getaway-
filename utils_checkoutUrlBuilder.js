@@ -36,7 +36,8 @@ function buildCheckoutUrl(merchantUser, { orderId, amount, upiId, redirectUrl, m
     theme === 'prism'    ? 'check3.html' :
     'check.html';
 
-  let url = `https://YOUR-DOMAIN.com/${checkoutFile}?order_id=${orderId}&amount=${amount}&upi=${encodeURIComponent(upiId)}&redirect_url=${encodeURIComponent(redirectUrl)}`;
+  const storeBase = (process.env.STORE_URL || 'https://zappay-store-786.netlify.app').split(',')[0].trim().replace(/\/+$/, '');
+  let url = `${storeBase}/${checkoutFile}?order_id=${orderId}&amount=${amount}&upi=${encodeURIComponent(upiId)}&redirect_url=${encodeURIComponent(redirectUrl)}`;
   url += `&theme=${encodeURIComponent(theme)}`;
   if (merchantUser?.checkoutThemeColor) url += `&color=${encodeURIComponent(merchantUser.checkoutThemeColor)}`;
   // Hide Intent UPI Button: ON by default (checkout pages hide the UPI app

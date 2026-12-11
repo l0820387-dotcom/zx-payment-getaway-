@@ -151,7 +151,7 @@ const initiateUnlockUpi = async (req, res) => {
     await firebaseService.createPayment(orderId, {
       userId: uid,
       amount: STORE_UNLOCK_PRICE,
-      remark: 'ZapPay Store Unlock (One-Time)',
+      remark: 'ZX-PAY Store Unlock (One-Time)',
       type: 'store_unlock',
       routingEngine: isSystemCashier ? 'system_cashier' : 'wallet',
       paymentMethod: isSystemCashier ? 'fampay' : 'zapupi',
@@ -183,7 +183,7 @@ const initiateUnlockUpi = async (req, res) => {
     const zapOrder = await zapService.createOrder({
       orderId,
       amount: String(STORE_UNLOCK_PRICE.toFixed(2)),
-      remark: 'ZapPay Store Unlock',
+      remark: 'ZX-PAY Store Unlock',
       successUrl: `${DASH}/index.html?storeUnlock=success&order=${orderId}`,
       failedUrl:  `${DASH}/index.html?storeUnlock=failed&order=${orderId}`,
       timeoutUrl: `${DASH}/index.html?storeUnlock=failed&order=${orderId}`,
@@ -230,7 +230,7 @@ const unlockViaWallet = async (req, res) => {
     await firebaseService.createPayment(orderId, {
       userId: uid,
       amount: STORE_UNLOCK_PRICE,
-      remark: 'ZapPay Store Unlock (Wallet)',
+      remark: 'ZX-PAY Store Unlock (Wallet)',
       type: 'store_unlock',
     });
     await firebaseService.updatePaymentStatus(orderId, {
@@ -239,7 +239,7 @@ const unlockViaWallet = async (req, res) => {
 
     await notificationService.createNotification(uid, {
       title: '🎉 Store Unlocked!',
-      message: 'Your ZapPay Store is now unlocked — customize it and start selling!',
+      message: 'Your ZX-PAY Store is now unlocked — customize it and start selling!',
       type: 'general',
     });
     await firebaseService.logActivity(uid, 'STORE_UNLOCKED_WALLET', { amount: STORE_UNLOCK_PRICE });

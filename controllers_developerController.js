@@ -123,7 +123,7 @@ const regenerateMyToken = async (req, res) => {
 
 // ─────────────────────────────────────────────────────────────────────
 // SDK support: builds the raw UPI deep-link string for a given order so
-// a merchant's OWN checkout UI (via the ZapPay Checkout SDK) can render
+// a merchant's OWN checkout UI (via the ZX-PAY Checkout SDK) can render
 // its own QR code, instead of being handed a pre-built checkout page
 // URL to redirect/iframe to. Exactly the same string check.html itself
 // builds client-side (see Frontend_root_folder/check.html's QR BUILD
@@ -133,7 +133,7 @@ function buildUpiDeepLink(upiId, amount, orderId, payeeName) {
   const fmtAmt = Number(amount).toFixed(2);
   const params = new URLSearchParams({
     pa: upiId,
-    pn: payeeName || 'ZapPay Merchant',
+    pn: payeeName || 'ZX-PAY Merchant',
     cu: 'INR',
     am: fmtAmt,
     tn: 'ZPP' + orderId,
@@ -156,7 +156,7 @@ const createOrder = async (req, res) => {
     const { amount, title, customer_mobile, redirect_url, useEmbedded, routingEngine } = req.body;
     const amt = parseFloat(amount);
     const orderId = zapService.generateOrderId(userId);
-    const remark = title || 'ZapPay Payment';
+    const remark = title || 'ZX-PAY Payment';
 
     const gatewayMode = await gatewayModeService.getMode(userId);
 
@@ -197,7 +197,7 @@ const createOrder = async (req, res) => {
     const sub = await subscriptionService.getUserSubscription(userId);
     const balance = await walletService.getBalance(userId);
     if (balance + amt > sub.plan.walletLimit) {
-      return response.error(res, 'Your ZapPay wallet is full. Upgrade your plan or withdraw first.');
+      return response.error(res, 'Your ZX-PAY wallet is full. Upgrade your plan or withdraw first.');
     }
 
     // ─── Zap Credit gate ─────────────────────────────────────────

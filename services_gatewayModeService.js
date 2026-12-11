@@ -1,4 +1,4 @@
-// services/gatewayModeService.js - ZapPay Gateway Test Mode / Live Mode
+// services/gatewayModeService.js - ZX-PAY Gateway Test Mode / Live Mode
 //
 // A merchant can flip their account between LIVE (real Zap UPI Gateway, real
 // money) and TEST (simulated checkout via test.html, no real money ever
@@ -59,7 +59,7 @@ function getFrontendBase() {
  * the production root domain so nothing breaks if the env var is unset.
  */
 function getStoreBase() {
-  const raw = process.env.STORE_URL || 'https://YOUR-DOMAIN.com';
+  const raw = process.env.STORE_URL || 'https://zappay-store-786.netlify.app';
   return raw.split(',')[0].trim().replace(/\/+$/, '');
 }
 

@@ -77,7 +77,7 @@ const createOrder = async (req, res) => {
     // Include userId in remark for webhook tracking
     const fullRemark = remark
       ? `${remark} | ${userId}`
-      : `ZapPay | ${userId}`;
+      : `ZX-PAY | ${userId}`;
 
     let isSystemCashier = false;
     let sysAdminUser = null;

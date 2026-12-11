@@ -51,7 +51,7 @@ async function syncActiveAccountToLegacyField(uid, accounts) {
 
 async function probeMid(mid) {
   const probeRes = await axios.get(PAYTM_STATUS_URL, {
-    params: { JsonData: JSON.stringify({ MID: mid, ORDERID: 'ZAPPAY_CONNECT_PROBE' }) },
+    params: { JsonData: JSON.stringify({ MID: mid, ORDERID: 'ZX-PAY_CONNECT_PROBE' }) },
     timeout: 8000,
   });
   if (!probeRes.data || typeof probeRes.data !== 'object' || !probeRes.data.MID) return false;

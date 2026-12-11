@@ -86,11 +86,11 @@ const verifyPayment = async (orderId) => {
 
       const walletService = require('./services_walletService.js');
 
-      // NOTE: unlike FamPay, Paytm has no ZapPay-pooled/system_cashier path —
+      // NOTE: unlike FamPay, Paytm has no ZX-PAY-pooled/system_cashier path —
       // every Paytm order is verified against THIS merchant's own connected
       // MID (line 39 above), meaning the money always already lands directly
       // in the merchant's own Paytm account. Crediting it again to the
-      // ZapPay wallet would be a duplicate the merchant could then withdraw
+      // ZX-PAY wallet would be a duplicate the merchant could then withdraw
       // on top of money they already have — the same double-payout risk as
       // genuine 'cashier' routing in fampayService.js. So Paytm orders never
       // credit Zap Cash; only the Zap Credit commission below applies.

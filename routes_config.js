@@ -65,7 +65,7 @@ router.get('/', async (req, res) => {
     // on purpose — everything else keeps working without it, push
     // notifications just won't be offered until it's set.
     vapidKey: process.env.FCM_VAPID_KEY || '',
-    siteName: process.env.SITE_NAME || 'ZapPay',
+    siteName: process.env.SITE_NAME || 'ZX-PAY',
     socialLinks,
     maintenanceMode,
     supportEmail,

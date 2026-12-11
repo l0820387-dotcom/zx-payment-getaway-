@@ -1,10 +1,10 @@
 // services/apiTokenService.js - ZapAPI Developer Token Management
 //
-// Lets a ZapPay merchant accept payments on THEIR OWN website/app using a
-// token issued by ZapPay itself — a "ZapAPI" key — the same way ZapPay
+// Lets a ZX-PAY merchant accept payments on THEIR OWN website/app using a
+// token issued by ZX-PAY itself — a "ZapAPI" key — the same way ZX-PAY
 // accepts payments using Zap UPI Gateway's own "ZAPKEY".
-//   ZapUpi  -> ZAPKEY  (ZapPay is the merchant, calling Zap UPI Gateway)
-//   ZapPay  -> ZAPAPI  (a ZapPay user is the merchant, calling ZapPay)
+//   ZapUpi  -> ZAPKEY  (ZX-PAY is the merchant, calling Zap UPI Gateway)
+//   ZX-PAY  -> ZAPAPI  (a ZX-PAY user is the merchant, calling ZX-PAY)
 //
 // One active key per user. Regenerating immediately invalidates the old
 // one (the reverse-lookup index entry is deleted before the new one is

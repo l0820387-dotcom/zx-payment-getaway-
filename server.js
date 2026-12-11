@@ -1,4 +1,4 @@
-// server.js - ZapPay Backend
+// server.js - ZX-PAY Backend
 require('dotenv').config();
 const express = require('express');
 const cors    = require('cors');
@@ -62,8 +62,12 @@ const normalizeOrigin = (o) => (o || '').trim().toLowerCase().replace(/\/+$/, ''
 // sides before comparing makes either spelling work regardless of which
 // one is actually configured.
 const stripWww = (o) => o.replace(/^(https?:\/\/)www\./, '$1');
+// Panel (FRONTEND_URL) AND the main/store site (STORE_URL) both call the
+// backend (e.g. /api/config, /api/payment-link/:id/public, support pages),
+// so both origins must be allowed or those pages fail with a CORS error.
 const allowedOrigins = process.env.FRONTEND_URL
-  ? process.env.FRONTEND_URL.split(',').map(normalizeOrigin)
+  ? [process.env.FRONTEND_URL, process.env.STORE_URL || '']
+      .join(',').split(',').map(normalizeOrigin).filter(Boolean)
   : ['*'];
 
 const dashboardCors = cors({
@@ -164,7 +168,7 @@ app.use('/api/', generalLimiter);
 
 // ── Health Check (no Firebase needed) ──
 app.get('/', (req, res) => {
-  res.json({ name: 'ZapPay API', version: '1.0.0', status: 'running' });
+  res.json({ name: 'ZX-PAY API', version: '1.0.0', status: 'running' });
 });
 
 app.get('/api/health', (req, res) => {
@@ -218,7 +222,7 @@ const PORT = process.env.PORT || 3000;
 if (process.env.NODE_ENV !== 'production') {
   // Local development only
   app.listen(PORT, () => {
-    logger.info(`🚀 ZapPay running on http://localhost:${PORT}`);
+    logger.info(`🚀 ZX-PAY running on http://localhost:${PORT}`);
   });
 }
 // In production (Vercel), the exported `app` is used directly as the

@@ -103,7 +103,7 @@ const verifyPayment = async (orderId) => {
 
     // Real-world gap this closes: a customer's UPI app fails on first
     // attempt (e.g. a "₹2,000 gallery-scan limit" popup from the UPI app
-    // itself — a client-side app restriction, not a ZapPay bug), they
+    // itself — a client-side app restriction, not a ZX-PAY bug), they
     // retry by a different method (QR download → gallery scan), and that
     // retry succeeds — but takes long enough that this order's checkout
     // timer already expired and cancelOrder() (developerController.js)
@@ -249,16 +249,16 @@ const verifyPayment = async (orderId) => {
     // storeController/developerController/subscriptionController for
     // where each is set).
     //
-    // - system_cashier: ZapPay's own pooled FamPay collects the money —
-    //   it genuinely passes through ZapPay, so it must be credited to
+    // - system_cashier: ZX-PAY's own pooled FamPay collects the money —
+    //   it genuinely passes through ZX-PAY, so it must be credited to
     //   the merchant's Zap Cash wallet (capped at walletLimit).
-    // - wallet: same — money genuinely lands in a ZapPay-controlled
+    // - wallet: same — money genuinely lands in a ZX-PAY-controlled
     //   account, so it's credited the same way.
     // - cashier: the merchant's OWN connected FamPay account collects
     //   the money directly — it's already sitting in their own FamPay/
-    //   bank, never touching ZapPay. Crediting Zap Cash here would be a
+    //   bank, never touching ZX-PAY. Crediting Zap Cash here would be a
     //   real duplicate: the merchant would have the money in their own
-    //   account AND a matching ZapPay wallet balance they could then
+    //   account AND a matching ZX-PAY wallet balance they could then
     //   withdraw — a double-payout. So 'cashier' must NEVER credit
     //   Zap Cash; only the Zap Credit commission below applies, and
     //   incrementPaymentLinkStats (for the Paid-count/collected total)

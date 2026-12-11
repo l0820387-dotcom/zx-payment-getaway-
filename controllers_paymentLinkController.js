@@ -349,7 +349,7 @@ const initiatePayment = async (req, res) => {
       // most merchants don't have their own FamPay connected, THIS branch
       // (pooled/system cashier) is the common path for Payment Links, so
       // this one bug meant most merchants' configured redirect URLs were
-      // silently never honored — the customer always ended up on ZapPay's
+      // silently never honored — the customer always ended up on ZX-PAY's
       // own generic result page instead of the merchant's own site/app.
       // Now mirrors useCashier's logic exactly.
       const safeRedirect = link.redirectUrl || `${process.env.FRONTEND_URL}/pay.html?id=${linkId}&order=${orderId}&result=success`;

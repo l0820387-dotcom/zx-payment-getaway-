@@ -126,7 +126,7 @@ const verifyPayment = async (orderId) => {
     });
 
     // 'amazon_cashier' = the merchant's OWN Amazon Pay wallet collected
-    // the money directly; it never passes through ZapPay, so Zap Cash must
+    // the money directly; it never passes through ZX-PAY, so Zap Cash must
     // NOT be credited (that would double-pay the merchant). Only the Zap
     // Credit commission below applies. Any other engine reaching this
     // function credits the wallet like fampayService does.

@@ -95,8 +95,8 @@ module.exports = {
     minWithdrawal: 100,
     commissionPercent: 5,
     maintenanceMode: false,
-    siteName: 'ZapPay',
-    supportEmail: 'support@YOUR-DOMAIN.com',
+    siteName: 'ZX-PAY',
+    supportEmail: process.env.SUPPORT_EMAIL || process.env.SMTP_USER || '',
     // Referral program
     signupBonus: 100,                   // ₹ credited to a NEW user who signs up via a referral link
     referralCommissionPercent: 25,      // % of the referred user's qualifying deposit paid to the referrer

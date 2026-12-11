@@ -190,7 +190,7 @@ async function updatePromo(ownerUid, codeInput, input) {
   if (input.isActive !== undefined) {
     if (typeof input.isActive !== 'boolean') throw new PromoError('Invalid status.');
     if (input.isActive === true && cur.adminLocked) {
-      throw new PromoError('This promo code was disabled by ZapPay support and cannot be re-enabled. Contact support.', 403);
+      throw new PromoError('This promo code was disabled by ZX-PAY support and cannot be re-enabled. Contact support.', 403);
     }
     patch.isActive = input.isActive;
   }

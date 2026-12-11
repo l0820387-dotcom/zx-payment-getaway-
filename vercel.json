@@ -18,7 +18,7 @@
   },
   "crons": [
     {
-      "path": "/api/cron/verify-paytm-orders?secret=REPLACE_WITH_CRON_SECRET_ENV_VALUE",
+      "path": "/api/cron/verify-paytm-orders?secret=Tn8Bk3Qw6Lm2Zx9Rv5Hd1Jf7Sc4Ya0Pg",
       "schedule": "0 0 * * *"
     }
   ]

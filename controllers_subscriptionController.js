@@ -173,7 +173,7 @@ const purchasePlan = async (req, res) => {
     await firebaseService.createPayment(orderId, {
       userId,
       amount: pricing.finalPrice,
-      remark: `ZapPay Subscription - ${plan.name} - ${pricing.months} mo`,
+      remark: `ZX-PAY Subscription - ${plan.name} - ${pricing.months} mo`,
       type: 'subscription',
       planId: plan.id,
       durationMonths: pricing.months,
@@ -213,7 +213,7 @@ const purchasePlan = async (req, res) => {
     const zapOrder = await zapService.createOrder({
       orderId,
       amount: String(pricing.finalPrice.toFixed(2)),
-      remark: `ZapPay ${plan.name} Plan - ${pricing.months} mo`,
+      remark: `ZX-PAY ${plan.name} Plan - ${pricing.months} mo`,
     });
 
     logger.info(`Subscription order: ${orderId} user=${userId} plan=${planId} months=${pricing.months} amount=${pricing.finalPrice}`);
@@ -338,7 +338,7 @@ const purchasePlanWithWallet = async (req, res) => {
     await firebaseService.createPayment(orderId, {
       userId,
       amount: pricing.finalPrice,
-      remark: `ZapPay Subscription - Wallet - ${plan.name} - ${pricing.months} mo`,
+      remark: `ZX-PAY Subscription - Wallet - ${plan.name} - ${pricing.months} mo`,
       type: 'subscription',
       planId: plan.id,
       durationMonths: pricing.months,

@@ -156,8 +156,8 @@ module.exports = {
     minWithdrawal: 100,
     commissionPercent: 5,
     maintenanceMode: false,
-    siteName: 'ZapPay',
-    supportEmail: 'support@YOUR-DOMAIN.com',
+    siteName: 'ZX-PAY',
+    supportEmail: process.env.SUPPORT_EMAIL || process.env.SMTP_USER || '',
     // Agentic Support — admin on/off switch + which underlying model each
     // of ZPP-X / ZPP-Y actually calls. When agenticSupportEnabled is false,
     // the ENTIRE Agentic Support section is hidden everywhere in the panel

@@ -56,7 +56,7 @@ router.put('/profile', blockIfImpersonating, [
   // via the imgbb API, this just stores whatever URL that produced, or
   // one the merchant pastes in directly).
   body('storeLogoUrl').optional({ checkFalsy: true }).isURL().withMessage('Invalid logo URL').isLength({ max: 500 }),
-  // Replaces "ZapPay Gateway"/the merchant's account name on the checkout
+  // Replaces "ZX-PAY Gateway"/the merchant's account name on the checkout
   // header — purely cosmetic, shown to the merchant's own customers.
   body('merchantDisplayName').optional({ checkFalsy: true }).isLength({ max: 60 }).trim().escape(),
 ], async (req, res) => {
